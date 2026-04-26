@@ -33,7 +33,7 @@
 <body>
 <div class="container">
     <div class="header-section">
-        <h1>🦅 حاسبة أختام النسر (صرفياتي واحتياجاتي)</h1>
+        <h1>🦅 حاسبة أختام النسر (تقرير التكاليف والنقاط)</h1>
         <div class="credit">تم البرمجه خاص لسيرفر 92 مع الحب ❤️</div>
     </div>
 
@@ -68,12 +68,12 @@
         { name: "الفيل", type: "gold", pattern: {10:'fire', 20:'water', 30:'fire', 35:'earth', 50:'mystery'} },
         { name: "حورس", type: "gold", pattern: {10:'fire', 20:'water', 30:'fire', 35:'earth', 50:'mystery'} },
         { name: "الفينيق", type: "gold", pattern: {10:'fire', 20:'earth', 30:'fire', 35:'water', 50:'mystery'} },
-        
-        // تعديل: ختم الجمل يفتح العنصر الرابع عند لفل 35
         { name: "الجمل", type: "orange_p", pattern: {10:'earth', 20:'fire', 30:'water', 35:'fire', 50:'mystery'} },
         
-        { name: "الصقر", type: "orange", pattern: {10:'water', 20:'fire', 30:'earth', 40:'fire', 50:'mystery'} },
-        { name: "الواوي", type: "orange", pattern: {10:'water', 20:'fire', 30:'earth', 40:'fire', 50:'mystery'} },
+        // تعديل: الصقر والواوي يفتحون العنصر الرابع عند لفل 35
+        { name: "الصقر", type: "orange", pattern: {10:'water', 20:'fire', 30:'earth', 35:'fire', 50:'mystery'} },
+        { name: "الواوي", type: "orange", pattern: {10:'water', 20:'fire', 30:'earth', 35:'fire', 50:'mystery'} },
+        
         { name: "الدلفين", type: "orange", pattern: {10:'water', 20:'water', 30:'water', 35:'fire', 40:'water'} },
         { name: "القرش", type: "orange", pattern: {10:'water', 20:'water', 30:'water', 35:'fire', 40:'water'} },
         { name: "فرس البحر", type: "orange", pattern: {10:'water', 20:'water', 30:'water', 35:'fire', 40:'water'} },
