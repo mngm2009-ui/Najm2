@@ -3,203 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حاسبة ختم النسر - سيرفر 92</title>
+    <title>حاسبة الأختام الشاملة - سيرفر 92</title>
     <style>
-        :root { --gold: #ffd700; --orange: #ff8c00; --bg: #121212; --card-bg: #1e1e1e; --purple: #a335ee; }
-        
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: var(--bg); 
-            color: #e0e0e0; 
-            padding: 15px; 
-            min-height: 100vh; 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0;
-            position: relative;
-        }
-
-        .container { 
-            width: 100%;
-            max-width: 450px; 
-            background: var(--card-bg); 
-            padding: 25px; 
-            border-radius: 20px; 
-            border: 1px solid #333; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
-            text-align: center;
-        }
-
-        .header-section { margin-bottom: 20px; }
-        h1 { color: var(--gold); text-shadow: 2px 2px 4px rgba(0,0,0,0.5); margin-bottom: 8px; font-size: 1.8rem; }
-        .credit { font-size: 0.8rem; color: #bbb; font-style: italic; }
-
-        .input-card {
-            background: #252525;
-            padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 20px;
-            border: 1px solid #333;
-        }
-
-        .input-group { margin-bottom: 15px; text-align: right; }
-        label { display: block; font-weight: bold; margin-bottom: 8px; color: var(--gold); font-size: 0.9rem; }
-        
-        select { 
-            width: 100%; 
-            padding: 12px; 
-            border-radius: 8px; 
-            background: #333; 
-            color: white; 
-            border: 1px solid #555; 
-            text-align: center;
-            font-size: 1rem;
-            box-sizing: border-box;
-            cursor: pointer;
-            appearance: none;
-            -webkit-appearance: none;
-        }
-        select:focus { outline: none; border-color: var(--gold); }
-
-        .btn { 
-            width: 100%; 
-            background: var(--gold); 
-            color: #000; 
-            padding: 15px; 
-            border: none; 
-            border-radius: 12px; 
-            font-weight: bold; 
-            font-size: 1.2rem; 
-            cursor: pointer; 
-            margin-bottom: 10px;
-        }
-
-        .results { 
-            margin-top: 15px; 
-            padding: 20px; 
-            background: #000; 
-            border-radius: 15px; 
-            display: none; 
-            border-right: 6px solid var(--gold); 
-            text-align: right;
-        }
-        
-        .res-line { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.95rem; border-bottom: 1px solid #222; padding-bottom: 5px; align-items: center; }
-        .res-line span:last-child { color: #fff; font-weight: bold; }
-        
-        .final-line { margin-top: 15px; text-align: center; background: #1a1a1a; padding: 10px; border-radius: 8px; border: 1px solid #333; }
-        .success-text { color: #32cd32; font-weight: bold; display: block; margin-bottom: 10px; text-align: center; font-size: 1.1rem; }
-        .total-val { color: var(--gold); font-size: 1.6rem; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .gem { color: #d088ff; font-size: 1.3rem; }
-
-        .footer-signature { position: fixed; bottom: 10px; left: 15px; font-size: 0.65rem; color: #444; direction: ltr; }
+        :root { --gold: #ffd700; --orange: #ffa500; --bg: #121212; --card-bg: #1e1e1e; --purple: #a335ee; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: #e0e0e0; padding: 15px; min-height: 100vh; position: relative; padding-bottom: 60px; }
+        .container { max-width: 950px; margin: auto; background: var(--card-bg); padding: 25px; border-radius: 20px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .header-section { text-align: center; margin-bottom: 30px; }
+        h1 { color: var(--gold); text-shadow: 2px 2px 4px rgba(0,0,0,0.5); margin-bottom: 5px; }
+        .credit { font-size: 0.85rem; color: #bbb; font-style: italic; }
+        .grid-header { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; padding: 10px; font-weight: bold; background: #333; border-radius: 8px; margin-bottom: 10px; text-align: center; }
+        .seal-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; background: #252525; padding: 12px; margin-bottom: 8px; border-radius: 8px; align-items: center; border: 1px solid transparent; }
+        select { width: 100%; padding: 10px; border-radius: 5px; background: #333; color: white; border: 1px solid #555; cursor: pointer; }
+        .target-section { display: flex; justify-content: space-around; background: #2d2d2d; padding: 20px; border-radius: 15px; margin-bottom: 25px; border: 2px solid var(--gold); }
+        .btn { width: 100%; background: var(--gold); color: #000; padding: 18px; border: none; border-radius: 12px; font-weight: bold; font-size: 1.3rem; cursor: pointer; margin-top: 20px; }
+        .results { margin-top: 25px; padding: 25px; background: #000; border-radius: 15px; display: none; border-right: 8px solid var(--gold); }
+        .fire { color: #ff4500; } .water { color: #1e90ff; } .success { color: #32cd32; font-weight: bold; display: block; margin-bottom: 10px; }
+        .cost-box { text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid #333; }
+        .cost-val { color: var(--gold); font-size: 1.8rem; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .gem { color: #d088ff; }
+        .info-tag { font-size: 0.8rem; display: block; color: #aaa; margin-top: 4px; }
+        .footer-signature { position: fixed; bottom: 10px; left: 15px; font-size: 0.7rem; color: #555; }
     </style>
 </head>
 <body>
-
 <div class="container">
     <div class="header-section">
-        <h1>🦅 حاسبة ختم النسر</h1>
+        <h1>🦅 الحاسبة الشاملة لأختام النسر (12 ختم)</h1>
         <div class="credit">تم البرمجه خاص لسيرفر 92 مع الحب ❤️</div>
     </div>
-
-    <div class="input-card">
-        <div class="input-group">
-            <label>نوع الختم (الفئة):</label>
-            <select id="sealType">
-                <option value="20">ختم برتقالي</option>
-                <option value="30">ختم برتقالي+</option>
-                <option value="50">ختم ذهبي</option>
-            </select>
-        </div>
-
-        <div class="input-group">
-            <label>المستوى الحالي لديك:</label>
-            <select id="currentLevel">
-                <option value="0">مستوى 0</option>
-                <option value="1">مستوى 10</option>
-                <option value="2">مستوى 20</option>
-                <option value="3">مستوى 25</option>
-                <option value="4">مستوى 30</option>
-                <option value="5">مستوى 35</option>
-                <option value="6">مستوى 40</option>
-                <option value="7">مستوى 45</option>
-                <option value="8">مستوى 50</option>
-            </select>
-        </div>
-
-        <div class="input-group">
-            <label>المستوى المطلوب الوصول إليه:</label>
-            <select id="targetLevel">
-                <option value="1">مستوى 10</option>
-                <option value="2">مستوى 20</option>
-                <option value="3">مستوى 25</option>
-                <option value="4">مستوى 30</option>
-                <option value="5">مستوى 35</option>
-                <option value="6">مستوى 40</option>
-                <option value="7">مستوى 45</option>
-                <option value="8" selected>مستوى 50</option>
-            </select>
-        </div>
+    <div class="target-section">
+        <div class="target-item"><label class="fire">هدف النار:</label><select id="target-fire"><option value="12">Lv.3 (12)</option><option value="8">Lv.2 (8)</option><option value="4">Lv.1 (4)</option></select></div>
+        <div class="target-item"><label class="water">هدف الماء:</label><select id="target-water"><option value="12">Lv.3 (12)</option><option value="8">Lv.2 (8)</option><option value="4">Lv.1 (4)</option></select></div>
     </div>
-
-    <button class="btn" onclick="calculate()">تحليل التكاليف 💰</button>
-
+    <div class="grid-header"><div>الختم</div><div>المستوى</div><div>تحويل 50</div></div>
+    <div id="seals-list"></div>
+    <button class="btn" onclick="calculate()">تحليل النقاط والتكاليف 💰</button>
     <div id="result-box" class="results">
-        <span class="success-text">تم الحساب بنجاح ✅</span>
-        
-        <div class="res-line">
-            <span>نطاق التطوير:</span>
-            <span id="rangeText" style="font-size:0.8rem; color:var(--gold) !important;"></span>
-        </div>
-
-        <div class="res-line">
-            <span>القطع المطلوبة:</span>
-            <span id="neededPieces" style="color:var(--orange) !important;">0</span>
-        </div>
-
-        <div class="final-line">
-            <div style="color: #aaa; font-size: 0.8rem; margin-bottom: 8px;">الإجمالي المطلوب من جوهر نسر البرق:</div>
-            <div class="total-val">
-                <span id="totalCost">0</span>
+        <span class="success">تم الحساب بنجاح ✅</span>
+        <div id="status-report"></div>
+        <div class="cost-box">
+            <div style="color: #aaa; font-size: 0.9rem; margin-bottom: 5px;">إجمالي جوهر نسر البرق المطلوب:</div>
+            <div class="cost-val">
+                <span id="total-cost">0</span>
                 <span class="gem">💎</span>
             </div>
-            <div style="color: #a335ee; font-size: 0.75rem; margin-top: 5px; font-weight: bold;">جوهر نسر البرق</div>
+            <div style="color: #a335ee; font-size: 0.8rem; margin-top: 5px; font-weight: bold;">جوهر نسر البرق</div>
         </div>
     </div>
 </div>
-
-<div class="footer-signature">برمجه وتنفيذ الشيخ اعدام 92</div>
-
+<div class="footer-signature">برمجة وتنفيذ الشيخ اعدام 92</div>
 <script>
-    const pieceSteps = [1, 1, 3, 5, 8, 11, 14, 18];
-    const levelNames = ["0", "10", "20", "25", "30", "35", "40", "45", "50"];
-
-    function calculate() {
-        const currentIdx = parseInt(document.getElementById('currentLevel').value);
-        const targetIdx = parseInt(document.getElementById('targetLevel').value);
-        const pricePerPiece = parseInt(document.getElementById('sealType').value);
-        
-        if (targetIdx <= currentIdx) {
-            alert("يرجى اختيار مستوى مطلوب أعلى من مستواك الحالي");
-            return;
-        }
-
-        let totalPieces = 0;
-        for (let i = currentIdx; i < targetIdx; i++) {
-            totalPieces += pieceSteps[i];
-        }
-
-        const totalCost = totalPieces * pricePerPiece;
-
-        // تحديث الواجهة
-        document.getElementById('result-box').style.display = "block";
-        document.getElementById('rangeText').innerText = "من لفل " + levelNames[currentIdx] + " إلى لفل " + levelNames[targetIdx];
-        document.getElementById('neededPieces').innerText = totalPieces + " قطعة";
-        document.getElementById('totalCost').innerText = totalCost.toLocaleString();
+    const sealsArr = [
+        { name: "الفيل", type: "gold", pattern: {10:'fire', 20:'water', 30:'fire', 40:'earth', 50:'mystery'} },
+        { name: "حورس", type: "gold", pattern: {10:'fire', 20:'water', 30:'fire', 40:'earth', 50:'mystery'} },
+        { name: "الفينيق", type: "gold", pattern: {10:'fire', 20:'earth', 30:'fire', 40:'water', 50:'mystery'} },
+        { name: "الجمل", type: "orange_p", pattern: {10:'earth', 20:'fire', 30:'water', 40:'fire', 50:'mystery'} },
+        { name: "الصقر", type: "orange", pattern: {10:'water', 20:'fire', 30:'earth', 40:'fire', 50:'mystery'} },
+        { name: "الواوي", type: "orange", pattern: {10:'water', 20:'fire', 30:'earth', 40:'fire', 50:'mystery'} },
+        { name: "الدلفين", type: "orange", pattern: {10:'water', 20:'water', 30:'water', 40:'fire', 50:'water'} },
+        { name: "القرش", type: "orange", pattern: {10:'water', 20:'water', 30:'water', 40:'fire', 50:'water'} },
+        { name: "فرس البحر", type: "orange", pattern: {10:'water', 20:'water', 30:'water', 40:'fire', 50:'water'} },
+        { name: "الحلزون", type: "orange", pattern: {10:'water', 20:'water', 30:'water', 40:'fire', 50:'water'} },
+        { name: "الحوت", type: "orange", pattern: {10:'water', 20:'water', 30:'water', 40:'fire', 50:'water'} },
+        { name: "السلحفاة", type: "orange", pattern: {10:'water', 20:'water', 30:'water', 40:'fire', 50:'water'} }
+    ];
+    const piecesMap = { 0:0, 10:1, 20:2, 25:5, 30:10, 35:18, 40:29, 45:43, 50:61 };
+    const priceMap = { gold: 50, orange_p: 30, orange: 20 };
+    function init() {
+        const list = document.getElementById('seals-list');
+        sealsArr.forEach((seal, idx) => {
+            list.innerHTML += `<div class="seal-row"><div><strong>${seal.name}</strong><span class="info-tag">${seal.type === 'gold' ? 'ذهبي' : seal.type === 'orange_p' ? 'برتقالي+' : 'برتقالي'}</span></div><select id="lvl-${idx}">${[0,10,20,25,30,35,40,45,50].map(l=>`<option value="${l}">${l}</option>`).join('')}</select><select id="conv-${idx}"><option value="fire">نار</option><option value="water">ماء</option></select></div>`;
+        });
     }
+    function calculate() {
+        let fPoints = 0, wPoints = 0, cost = 0;
+        sealsArr.forEach((seal, idx) => {
+            const lvl = parseInt(document.getElementById(`lvl-${idx}`).value);
+            const conv = document.getElementById(`conv-${idx}`).value;
+            [10, 20, 30, 40, 50].forEach(m => { if(lvl >= m) { let e = seal.pattern[m]; if(e==='mystery') e=conv; if(e==='fire') fPoints++; if(e==='water') wPoints++; }});
+            cost += piecesMap[lvl] * priceMap[seal.type];
+        });
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('status-report').innerHTML = `<p style="font-size:1.1rem;">إجمالي النقاط المسجلة: <span class="fire">نار (${fPoints})</span> | <span class="water">ماء (${wPoints})</span></p>` + (fPoints >= document.getElementById('target-fire').value ? '<p class="success">✅ تم الوصول لهدف النار</p>' : '') + (wPoints >= document.getElementById('target-water').value ? '<p class="success">✅ تم الوصول لهدف الماء</p>' : '');
+        document.getElementById('total-cost').innerText = cost.toLocaleString();
+    }
+    init();
 </script>
-
 </body>
 </html>
